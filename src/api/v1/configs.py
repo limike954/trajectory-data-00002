@@ -26,8 +26,10 @@ def get_system_config():
     # Data types that will be allowed to be returned as unescaped HTML for use in
     # sandboxed iframe preview.
     allowed_data_types_preview = config.get("ui", {}).get("allowed_data_types_preview", [])
+    adk_server_url = config.get("experiments", {}).get("agents", {}).get("adk_server_url")
 
     return {
         "active_llms": active_llms,
         "allowed_data_types_preview": allowed_data_types_preview,
+        "agents_enabled": bool(adk_server_url),
     }
